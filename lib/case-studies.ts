@@ -1,6 +1,7 @@
 export const caseStudies = [
   {
     slug: 'admission-advertising', category: 'Paid advertising',
+    seoTitle: 'Admission advertising case study: Meta & Google Ads',
     title: 'More enquiries. Lower acquisition costs.',
     summary: 'Improving admission campaigns through audience segmentation, creative testing and a clearer journey from ad to enquiry.',
     metric: '30%', metricLabel: 'lower cost per lead',
@@ -16,6 +17,7 @@ export const caseStudies = [
   },
   {
     slug: 'organic-search-growth', category: 'Search visibility',
+    seoTitle: 'Education SEO case study: 60% organic traffic growth',
     title: 'Help the right people find you.',
     summary: 'Connecting technical SEO, useful content and structured data to improve organic discovery.',
     metric: '60%', metricLabel: 'organic traffic growth',
@@ -31,6 +33,7 @@ export const caseStudies = [
   },
   {
     slug: 'admission-crm', category: 'Websites & tracking',
+    seoTitle: 'Admission CRM & tracking case study: GA4, GTM and Meta CAPI',
     title: 'Connect the click to the final outcome.',
     summary: 'Bringing digital experiences, measurement and enquiry follow-up into a connected admission journey.',
     metric: '15%', metricLabel: 'admission conversion lift',

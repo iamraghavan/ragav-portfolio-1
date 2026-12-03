@@ -2,13 +2,9 @@ import type {Metadata} from 'next';
 import Link from 'next/link';
 import {ArrowLeft, ArrowUpRight} from 'lucide-react';
 import {caseStudies} from '../../lib/case-studies';
-import {site} from '../../lib/site';
+import {pageMetadata} from '../../lib/site';
 
-export const metadata: Metadata = {
-  title: 'Selected work | Ragav',
-  description: 'Explore J.S. Raghavan’s work in admission advertising, organic search and CRM conversion improvements.',
-  alternates: {canonical: site.origin + '/work'},
-};
+export const metadata: Metadata = pageMetadata({title: 'Marketing case studies: ads, SEO & CRM', description: 'Explore J.S. Raghavan’s work in admission advertising, organic search and CRM conversion improvements.', path: '/work'});
 
 export default function WorkPage() {
   return <>

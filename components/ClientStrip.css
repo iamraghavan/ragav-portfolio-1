@@ -1,0 +1,11 @@
+/* Homepage freelance client logo strip */
+.client-strip-logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.client-strip-logos li{display:flex;align-items:center;justify-content:center;aspect-ratio:3/2;padding:16px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.client-strip-logos img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.client-strip-link{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-size:14px;color:var(--wine);border-bottom:1px solid currentColor;padding-bottom:3px}
+.client-strip-link:hover{gap:11px}
+@media(max-width:1000px){.client-strip-logos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:650px){.client-strip-logos{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.client-strip-logos li{padding:10px}.client-strip-link{font-size:13px}}
+.client-strip-feedback{margin-top:56px}
+.client-strip-feedback h3{font-size:clamp(28px,3vw,38px);letter-spacing:-.6px;margin-bottom:-56px;max-width:60%}
+@media(max-width:650px){.client-strip-feedback{margin-top:40px}.client-strip-feedback h3{margin-bottom:-50px}}

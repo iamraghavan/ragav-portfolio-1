@@ -4,7 +4,7 @@ import {notFound} from 'next/navigation';
 import {ArrowLeft, ArrowUpRight, Check, Download, Mail} from 'lucide-react';
 import {digitalAssets} from '../../../lib/digital-assets';
 import AssetPreview from '../../../components/AssetPreview';
-import {site} from '../../../lib/site';
+import {pageMetadata} from '../../../lib/site';
 
 type Props = {params: Promise<{slug: string}>};
 export function generateStaticParams() {return digitalAssets.map(({slug}) => ({slug}));}
@@ -12,7 +12,7 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
   const {slug} = await params;
   const asset = digitalAssets.find(item => item.slug === slug);
   if (!asset) notFound();
-  return {title: asset.title, description: asset.description, alternates: {canonical: site.origin + '/templates/' + slug}};
+  return pageMetadata({title: asset.title, description: asset.description, path: '/templates/' + slug});
 }
 
 export default async function AssetPage({params}: Props) {

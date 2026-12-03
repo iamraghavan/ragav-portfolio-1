@@ -3,7 +3,7 @@ import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {ArrowLeft, ArrowUpRight} from 'lucide-react';
 import {caseStudies, resultsNote} from '../../../lib/case-studies';
-import {site} from '../../../lib/site';
+import {jsonLd, pageMetadata, site} from '../../../lib/site';
 
 type Props = {params: Promise<{slug: string}>};
 export function generateStaticParams() {return caseStudies.map(({slug}) => ({slug}));}
@@ -11,17 +11,24 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
   const {slug} = await params;
   const study = caseStudies.find(s => s.slug === slug);
   if (!study) notFound();
-  return {title: study.category + ' case study | Ragav', description: study.summary,
-    alternates: {canonical: site.origin + '/work/' + slug},
-    openGraph: {title: study.title, description: study.summary, url: site.origin + '/work/' + slug, type: 'article', images: ['/social-card.png']}};
+  return pageMetadata({title: study.seoTitle, description: study.summary, path: '/work/' + slug, type: 'article'});
 }
 
 export default async function CaseStudyPage({params}: Props) {
   const {slug} = await params;
   const study = caseStudies.find(s => s.slug === slug);
   if (!study) notFound();
+  const url = site.origin + '/work/' + slug;
+  const schema = {'@context': 'https://schema.org', '@graph': [
+    {'@type': 'Article', '@id': url + '#article', headline: study.seoTitle, description: study.summary, url, mainEntityOfPage: url, inLanguage: 'en-IN', image: site.origin + '/social-card.png', author: {'@type': 'Person', '@id': site.origin + '/#person', name: site.person, url: site.origin + '/'}, about: study.tools},
+    {'@type': 'BreadcrumbList', itemListElement: [
+      {'@type': 'ListItem', position: 1, name: 'Home', item: site.origin + '/'},
+      {'@type': 'ListItem', position: 2, name: 'Selected work', item: site.origin + '/work'},
+      {'@type': 'ListItem', position: 3, name: study.category, item: url},
+    ]},
+  ]};
   return <>
-
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html: jsonLd(schema)}}/>
 
     <main id="case-main" className="case-page">
       <div className="case-heading"><p className="overline">Case study / {study.category}</p><h1>{study.title}</h1><p>{study.summary}</p></div>

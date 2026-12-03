@@ -1,0 +1,10 @@
+/* Client feedback slider cards */
+.testimonial-card{width:min(400px,84vw)}
+.testimonial-card figure{display:flex;flex-direction:column;height:100%;margin:0;padding:28px;border:1px solid var(--line);border-radius:8px;background:#faf9f4}
+.testimonial-card svg{color:var(--wine)}
+.testimonial-card blockquote{margin:16px 0 22px}
+.testimonial-card blockquote p{font-family:var(--serif);font-size:20px;line-height:1.55}
+.testimonial-card figcaption{display:flex;flex-direction:column;gap:4px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.testimonial-card figcaption strong{font-size:14px;font-weight:500}
+.testimonial-card figcaption span{font-size:13px;color:var(--muted)}
+@media(max-width:650px){.testimonial-card figure{padding:22px}.testimonial-card blockquote p{font-size:18px}}

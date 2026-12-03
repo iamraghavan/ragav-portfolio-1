@@ -1,0 +1,11 @@
+/* Client campaign results table */
+.campaign-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:#faf9f4}
+.campaign-table-wrap:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.campaign-table{width:100%;min-width:760px;border-collapse:collapse;font-size:14px}
+.campaign-table caption{text-align:left;padding:18px 20px 6px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.campaign-table th,.campaign-table td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+.campaign-table thead th{font-size:12px;font-weight:500;color:var(--muted);white-space:nowrap}
+.campaign-table tbody th{font-weight:500}
+.campaign-table td:nth-child(4),.campaign-table td:nth-child(5),.campaign-table td:nth-child(6){font-variant-numeric:tabular-nums;white-space:nowrap}
+.campaign-channel{display:inline-block;font-size:12px;padding:4px 10px;border-radius:99px;background:var(--sage);white-space:nowrap}
+.campaign-table tfoot th,.campaign-table tfoot td{border-bottom:0;background:var(--sage);font-weight:600;color:var(--wine)}

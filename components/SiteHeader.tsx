@@ -6,7 +6,7 @@ import {usePathname} from 'next/navigation';
 import {ArrowUpRight, Menu, X} from 'lucide-react';
 import BrandLogo from './BrandLogo';
 
-const links = [{label: 'Home', href: '/'}, {label: 'My work', href: '/work'}, {label: 'Media & events', href: '/#media'}, {label: 'Templates & assets', href: '/templates'}, {label: 'About', href: '/#about'}];
+const links = [{label: 'Home', href: '/'}, {label: 'My work', href: '/work'}, {label: 'Clients', href: '/clients'}, {label: 'Media & events', href: '/#media'}, {label: 'Templates & assets', href: '/templates'}, {label: 'About', href: '/#about'}];
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);

@@ -1,8 +1,8 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
-import {site} from '../../lib/site';
+import {pageMetadata} from '../../lib/site';
 
-export const metadata: Metadata = {title: 'Privacy, terms & cookies', description: 'How this portfolio handles contact information, free resource use, external links and cookies.', alternates: {canonical: site.origin + '/policies'}};
+export const metadata: Metadata = pageMetadata({title: 'Privacy, terms & cookies', description: 'How this portfolio handles contact information, free resource use, external links and cookies.', path: '/policies'});
 
 export default function PoliciesPage() {
   return <main id="policies-main" className="policy-page"><p className="overline">A FEW USEFUL DETAILS</p><h1>Privacy, terms<br/><em>& cookies.</em></h1><p>These notes explain how this portfolio and its resource collection currently work. Updated 7 November 2026.</p><nav className="policy-tabs" aria-label="Policy sections"><a href="#privacy">Privacy</a><a href="#terms">Terms of use</a><a href="#cookies">Cookies</a></nav>
